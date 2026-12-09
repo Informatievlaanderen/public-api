@@ -15,6 +15,7 @@ namespace Public.Api.Feeds.V2
     using Microsoft.Extensions.Options;
     using Microsoft.OpenApi;
     using RestSharp;
+    using Swashbuckle.AspNetCore.Annotations;
     using Swashbuckle.AspNetCore.Filters;
     using ProblemDetails = Be.Vlaanderen.Basisregisters.BasicApiProblem.ProblemDetails;
     using ValidationProblemDetails = Be.Vlaanderen.Basisregisters.BasicApiProblem.ValidationProblemDetails;
@@ -63,6 +64,7 @@ namespace Public.Api.Feeds.V2
             [FromQuery] long? from,
             [FromQuery] int? limit,
             [FromQuery] string embed,
+            [FromQuery, SwaggerIgnore] string? objectCrs,
             [FromHeader(Name = HeaderNames.IfNoneMatch)] string ifNoneMatch,
             CancellationToken cancellationToken = default)
         {
@@ -72,6 +74,7 @@ namespace Public.Api.Feeds.V2
                 "adressen",
                 from,
                 limit,
+                objectCrs,
                 embed);
 
             var value = await GetFromBackendAsync(
