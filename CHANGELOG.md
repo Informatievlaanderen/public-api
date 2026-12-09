@@ -1,3 +1,16 @@
+# [8.20.0](https://github.com/informatievlaanderen/public-api/compare/v8.19.3...v8.20.0) (2026-12-09)
+
+
+### Bug Fixes
+
+* **oslo:** contexts + examples (package bump) ([c0d82dc](https://github.com/informatievlaanderen/public-api/commit/c0d82dcd131a0f72f344c155178bb6e2e606b6c4))
+* update address registry context ([016f0b3](https://github.com/informatievlaanderen/public-api/commit/016f0b3874672bf2b9f535e623b848c25fe80fde))
+
+
+### Features
+
+* add objectcrs to v2/feeds (hidden) ([56132a4](https://github.com/informatievlaanderen/public-api/commit/56132a4eb7d0ed759f42e33f8f192bd5cfe8125f))
+
 ## [8.19.3](https://github.com/informatievlaanderen/public-api/compare/v8.19.2...v8.19.3) (2026-11-23)
 
 
