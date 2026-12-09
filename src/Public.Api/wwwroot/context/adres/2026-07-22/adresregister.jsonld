@@ -8,7 +8,7 @@
         },
         "detail": {
           "@id": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
-          "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
+          "@type": "http://www.w3.org/2001/XMLSchema#AnyURI"
         },
         "heeftGemeentenaam": {
           "@id": "https://data.vlaanderen.be/ns/adres#heeftGemeentenaam",
@@ -20,7 +20,7 @@
         },
         "heeftReferentie": {
           "@id": "http://purl.org/dc/terms/isPartOf",
-          "@type": "https://implementatie.data.vlaanderen.be/ns/adres#Referentie"
+          "@type": "https://implementatie.data.vlaanderen.be/ns/grar/adres#Referentie"
         },
         "heeftStraatnaam": {
           "@id": "https://data.vlaanderen.be/ns/adres#heeftStraatnaam",
@@ -42,6 +42,10 @@
           "@id": "https://data.vlaanderen.be/ns/adres#isVerrijktMet",
           "@type": "https://data.vlaanderen.be/ns/adres#Adresuitbreiding"
         },
+        "objectId": {
+          "@id": "http://purl.org/dc/terms/identifier",
+          "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+        },
         "officieelToegekend": {
           "@id": "https://data.vlaanderen.be/ns/adres#officieelToegekend",
           "@type": "http://www.w3.org/2001/XMLSchema#boolean"
@@ -60,38 +64,38 @@
     "AdresEnvelop": {
       "@context": {
         "_links": {
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#links",
-          "@type": "https://implementatie.data.vlaanderen.be/ns/adres#Links"
+          "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#links",
+          "@type": "https://implementatie.data.vlaanderen.be/ns/generiek#Links"
         },
         "data": {
           "@container": "@set",
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#data",
+          "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#data",
           "@type": "http://www.w3.org/ns/prov#Entity"
         },
         "volgende": {
           "@id": "http://www.w3.org/ns/adms#next",
-          "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
+          "@type": "http://www.w3.org/1999/xhtml/vocab#link"
         }
       },
-      "@id": "https://implementatie.data.vlaanderen.be/ns/adres#AdresEnvelop"
+      "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#AdresEnvelop"
     },
     "AdressenEnvelop": {
       "@context": {
         "_links": {
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#links",
-          "@type": "https://implementatie.data.vlaanderen.be/ns/adres#Links"
+          "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#links",
+          "@type": "https://implementatie.data.vlaanderen.be/ns/generiek#Links"
         },
         "data": {
           "@container": "@set",
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#data",
+          "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#data",
           "@type": "http://www.w3.org/ns/prov#Entity"
         },
         "volgende": {
           "@id": "http://www.w3.org/ns/adms#next",
-          "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
+          "@type": "http://www.w3.org/1999/xhtml/vocab#link"
         }
       },
-      "@id": "https://implementatie.data.vlaanderen.be/ns/adres#AdressenEnvelop"
+      "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#AdressenEnvelop"
     },
     "Adresuitbreiding": {
       "@context": {
@@ -107,7 +111,7 @@
       "@id": "http://purl.org/dc/terms/Agent"
     },
     "AnyURI": {
-      "@id": "http://www.w3.org/2001/XMLSchema#anyURI"
+      "@id": "http://www.w3.org/2001/XMLSchema#AnyURI"
     },
     "Bewerkingstype": {
       "@id": "http://www.w3.org/2004/02/skos/core#Concept"
@@ -115,23 +119,40 @@
     "Boolean": {
       "@id": "http://www.w3.org/2001/XMLSchema#boolean"
     },
+    "Concept": {
+      "@context": {
+        "alternatieveNaam": {
+          "@id": "http://www.w3.org/2004/02/skos/core#altLabel",
+          "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+        },
+        "code": {
+          "@id": "http://www.w3.org/2004/02/skos/core#notation",
+          "@type": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "voorkeursnaam": {
+          "@id": "http://www.w3.org/2004/02/skos/core#prefLabel",
+          "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+        }
+      },
+      "@id": "http://www.w3.org/2004/02/skos/core#Concept"
+    },
     "DataEnvelop": {
       "@context": {
         "_links": {
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#links",
-          "@type": "https://implementatie.data.vlaanderen.be/ns/adres#Links"
+          "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#links",
+          "@type": "https://implementatie.data.vlaanderen.be/ns/generiek#Links"
         },
         "data": {
           "@container": "@set",
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#data",
+          "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#data",
           "@type": "http://www.w3.org/ns/prov#Entity"
         },
         "volgende": {
           "@id": "http://www.w3.org/ns/adms#next",
-          "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
+          "@type": "http://www.w3.org/1999/xhtml/vocab#link"
         }
       },
-      "@id": "https://implementatie.data.vlaanderen.be/ns/adres#DataEnvelop"
+      "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#DataEnvelop"
     },
     "DateTime": {
       "@id": "http://www.w3.org/2001/XMLSchema#dateTime"
@@ -140,11 +161,11 @@
       "@context": {
         "detail": {
           "@id": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
-          "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
+          "@type": "http://www.w3.org/2001/XMLSchema#AnyURI"
         },
         "faciliteitenTaal": {
           "@container": "@set",
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#faciliteitenTaal",
+          "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#faciliteitenTaal",
           "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
         },
         "identificator": {
@@ -155,13 +176,17 @@
           "@id": "http://purl.org/dc/terms/title",
           "@type": "https://data.vlaanderen.be/ns/adres#Gemeentenaam"
         },
+        "objectId": {
+          "@id": "http://purl.org/dc/terms/identifier",
+          "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
+        },
         "officieleTaal": {
           "@container": "@set",
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#officieleTaal",
+          "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#officieleTaal",
           "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
         },
         "status": {
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#Gemeente.status",
+          "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#Gemeente.status",
           "@type": "http://www.w3.org/2004/02/skos/core#Concept"
         }
       },
@@ -170,38 +195,38 @@
     "GemeenteEnvelop": {
       "@context": {
         "_links": {
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#links",
-          "@type": "https://implementatie.data.vlaanderen.be/ns/adres#Links"
+          "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#links",
+          "@type": "https://implementatie.data.vlaanderen.be/ns/generiek#Links"
         },
         "data": {
           "@container": "@set",
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#data",
+          "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#data",
           "@type": "http://www.w3.org/ns/prov#Entity"
         },
         "volgende": {
           "@id": "http://www.w3.org/ns/adms#next",
-          "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
+          "@type": "http://www.w3.org/1999/xhtml/vocab#link"
         }
       },
-      "@id": "https://implementatie.data.vlaanderen.be/ns/adres#GemeenteEnvelop"
+      "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#GemeenteEnvelop"
     },
     "GemeentenEnvelop": {
       "@context": {
         "_links": {
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#links",
-          "@type": "https://implementatie.data.vlaanderen.be/ns/adres#Links"
+          "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#links",
+          "@type": "https://implementatie.data.vlaanderen.be/ns/generiek#Links"
         },
         "data": {
           "@container": "@set",
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#data",
+          "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#data",
           "@type": "http://www.w3.org/ns/prov#Entity"
         },
         "volgende": {
           "@id": "http://www.w3.org/ns/adms#next",
-          "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
+          "@type": "http://www.w3.org/1999/xhtml/vocab#link"
         }
       },
-      "@id": "https://implementatie.data.vlaanderen.be/ns/adres#GemeentenEnvelop"
+      "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#GemeentenEnvelop"
     },
     "Gemeentenaam": {
       "@context": {
@@ -217,15 +242,8 @@
       },
       "@id": "https://data.vlaanderen.be/ns/adres#Gemeentenaam"
     },
-    "GeografischeNaam": {
-      "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
-    },
     "GeografischePositie": {
       "@context": {
-        "default": {
-          "@id": "https://data.vlaanderen.be/ns/generiek#default",
-          "@type": "http://www.w3.org/2001/XMLSchema#boolean"
-        },
         "geometrie": {
           "@id": "http://www.w3.org/ns/locn#geometry",
           "@type": "http://www.opengis.net/ont/sf#Point"
@@ -304,40 +322,52 @@
     "LangString": {
       "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
     },
+    "Language": {
+      "@id": "http://www.w3.org/2001/XMLSchema#language"
+    },
+    "Link": {
+      "@context": {
+        "href": {
+          "@id": "http://purl.org/dc/terms/references",
+          "@type": "http://www.w3.org/2001/XMLSchema#AnyURI"
+        }
+      },
+      "@id": "http://www.w3.org/1999/xhtml/vocab#link"
+    },
     "Links": {
       "@context": {
         "adressen": {
           "@container": "@set",
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#adressen",
-          "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
+          "@id": "https://implementatie.data.vlaanderen.be/ns/generiek#adressen",
+          "@type": "http://www.w3.org/1999/xhtml/vocab#link"
         },
         "gebouweenheden": {
           "@container": "@set",
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#gebouweenheden",
-          "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
+          "@id": "https://implementatie.data.vlaanderen.be/ns/generiek#gebouweenheden",
+          "@type": "http://www.w3.org/1999/xhtml/vocab#link"
         },
         "percelen": {
           "@container": "@set",
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#percelen",
-          "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
+          "@id": "https://implementatie.data.vlaanderen.be/ns/generiek#percelen",
+          "@type": "http://www.w3.org/1999/xhtml/vocab#link"
         },
         "postinfo": {
           "@container": "@set",
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#postinfo",
-          "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
+          "@id": "https://implementatie.data.vlaanderen.be/ns/generiek#postinfo",
+          "@type": "http://www.w3.org/1999/xhtml/vocab#link"
         },
         "self": {
           "@container": "@set",
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#self",
-          "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
+          "@id": "https://implementatie.data.vlaanderen.be/ns/generiek#self",
+          "@type": "http://www.w3.org/1999/xhtml/vocab#link"
         },
         "straatnamen": {
           "@container": "@set",
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#straatnamen",
-          "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
+          "@id": "https://implementatie.data.vlaanderen.be/ns/generiek#straatnamen",
+          "@type": "http://www.w3.org/1999/xhtml/vocab#link"
         }
       },
-      "@id": "https://implementatie.data.vlaanderen.be/ns/adres#Links"
+      "@id": "https://implementatie.data.vlaanderen.be/ns/generiek#Links"
     },
     "Literal": {
       "@id": "http://www.w3.org/2000/01/rdf-schema#Literal"
@@ -383,6 +413,10 @@
         "identificator": {
           "@id": "http://www.w3.org/ns/adms#identifier",
           "@type": "http://www.w3.org/ns/adms#Identifier"
+        },
+        "objectId": {
+          "@id": "http://purl.org/dc/terms/identifier",
+          "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
         }
       },
       "@id": "http://www.w3.org/ns/prov#Entity"
@@ -391,7 +425,7 @@
       "@context": {
         "detail": {
           "@id": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
-          "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
+          "@type": "http://www.w3.org/2001/XMLSchema#AnyURI"
         },
         "identificator": {
           "@id": "http://www.w3.org/ns/adms#identifier",
@@ -402,8 +436,12 @@
           "@type": "https://data.vlaanderen.be/ns/generiek#Gemeente"
         },
         "nuts3": {
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#nuts3",
+          "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#nuts3",
           "@type": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "objectId": {
+          "@id": "http://purl.org/dc/terms/identifier",
+          "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
         },
         "postcode": {
           "@id": "https://data.vlaanderen.be/ns/adres#postcode",
@@ -415,7 +453,7 @@
           "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
         },
         "status": {
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#Postinfo.status",
+          "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#Postinfo.status",
           "@type": "http://www.w3.org/2004/02/skos/core#Concept"
         }
       },
@@ -424,46 +462,46 @@
     "PostinfoEnvelop": {
       "@context": {
         "_links": {
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#links",
-          "@type": "https://implementatie.data.vlaanderen.be/ns/adres#Links"
+          "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#links",
+          "@type": "https://implementatie.data.vlaanderen.be/ns/generiek#Links"
         },
         "data": {
           "@container": "@set",
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#data",
+          "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#data",
           "@type": "http://www.w3.org/ns/prov#Entity"
         },
         "volgende": {
           "@id": "http://www.w3.org/ns/adms#next",
-          "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
+          "@type": "http://www.w3.org/1999/xhtml/vocab#link"
         }
       },
-      "@id": "https://implementatie.data.vlaanderen.be/ns/adres#PostinfoEnvelop"
+      "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#PostinfoEnvelop"
     },
     "PostinfoLijstEnvelop": {
       "@context": {
         "_links": {
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#links",
-          "@type": "https://implementatie.data.vlaanderen.be/ns/adres#Links"
+          "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#links",
+          "@type": "https://implementatie.data.vlaanderen.be/ns/generiek#Links"
         },
         "data": {
           "@container": "@set",
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#data",
+          "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#data",
           "@type": "http://www.w3.org/ns/prov#Entity"
         },
         "volgende": {
           "@id": "http://www.w3.org/ns/adms#next",
-          "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
+          "@type": "http://www.w3.org/1999/xhtml/vocab#link"
         }
       },
-      "@id": "https://implementatie.data.vlaanderen.be/ns/adres#PostinfoLijstEnvelop"
+      "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#PostinfoLijstEnvelop"
     },
-    "Probleemdetail": {
+    "Problemdetail": {
       "@context": {
         "detail": {
           "@id": "http://purl.org/dc/terms/description",
-          "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+          "@type": "http://www.w3.org/2001/XMLSchema#string"
         },
-        "instantie": {
+        "instance": {
           "@id": "http://purl.org/dc/terms/references",
           "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
         },
@@ -471,16 +509,16 @@
           "@id": "http://www.w3.org/ns/adms#status",
           "@type": "http://www.w3.org/2001/XMLSchema#integer"
         },
-        "titel": {
+        "title": {
           "@id": "http://purl.org/dc/terms/title",
-          "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+          "@type": "http://www.w3.org/2001/XMLSchema#string"
         },
         "type": {
           "@id": "http://purl.org/dc/terms/type",
           "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
         }
       },
-      "@id": "https://implementatie.data.vlaanderen.be/ns/adres#Probleemdetail"
+      "@id": "https://implementatie.data.vlaanderen.be/ns/generiek#Problemdetail"
     },
     "Punt": {
       "@context": {
@@ -499,10 +537,10 @@
       "@context": {
         "detail": {
           "@id": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
-          "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
+          "@type": "http://www.w3.org/2001/XMLSchema#AnyURI"
         }
       },
-      "@id": "https://implementatie.data.vlaanderen.be/ns/adres#Referentie"
+      "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#Referentie"
     },
     "Statuswaarde": {
       "@id": "http://www.w3.org/2004/02/skos/core#Concept"
@@ -511,7 +549,7 @@
       "@context": {
         "detail": {
           "@id": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
-          "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
+          "@type": "http://www.w3.org/2001/XMLSchema#AnyURI"
         },
         "homoniemToevoeging": {
           "@container": "@set",
@@ -525,6 +563,10 @@
         "isToegekendDoor": {
           "@id": "http://www.w3.org/ns/prov#wasAttributedTo",
           "@type": "https://data.vlaanderen.be/ns/generiek#Gemeente"
+        },
+        "objectId": {
+          "@id": "http://purl.org/dc/terms/identifier",
+          "@type": "http://www.w3.org/2000/01/rdf-schema#Literal"
         },
         "status": {
           "@id": "https://data.vlaanderen.be/ns/adres#Straatnaam.status",
@@ -541,38 +583,38 @@
     "StraatnaamEnvelop": {
       "@context": {
         "_links": {
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#links",
-          "@type": "https://implementatie.data.vlaanderen.be/ns/adres#Links"
+          "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#links",
+          "@type": "https://implementatie.data.vlaanderen.be/ns/generiek#Links"
         },
         "data": {
           "@container": "@set",
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#data",
+          "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#data",
           "@type": "http://www.w3.org/ns/prov#Entity"
         },
         "volgende": {
           "@id": "http://www.w3.org/ns/adms#next",
-          "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
+          "@type": "http://www.w3.org/1999/xhtml/vocab#link"
         }
       },
-      "@id": "https://implementatie.data.vlaanderen.be/ns/adres#StraatnaamEnvelop"
+      "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#StraatnaamEnvelop"
     },
-    "StraatnaamenEnvelop": {
+    "StraatnamenEnvelop": {
       "@context": {
         "_links": {
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#links",
-          "@type": "https://implementatie.data.vlaanderen.be/ns/adres#Links"
+          "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#links",
+          "@type": "https://implementatie.data.vlaanderen.be/ns/generiek#Links"
         },
         "data": {
           "@container": "@set",
-          "@id": "https://implementatie.data.vlaanderen.be/ns/adres#data",
+          "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#data",
           "@type": "http://www.w3.org/ns/prov#Entity"
         },
         "volgende": {
           "@id": "http://www.w3.org/ns/adms#next",
-          "@type": "http://www.w3.org/2001/XMLSchema#anyURI"
+          "@type": "http://www.w3.org/1999/xhtml/vocab#link"
         }
       },
-      "@id": "https://implementatie.data.vlaanderen.be/ns/adres#StraatnaamenEnvelop"
+      "@id": "https://implementatie.data.vlaanderen.be/ns/grar/adres#StraatnamenEnvelop"
     },
     "String": {
       "@id": "http://www.w3.org/2001/XMLSchema#string"
