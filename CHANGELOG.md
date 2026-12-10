@@ -1,3 +1,10 @@
+# [8.21.0](https://github.com/informatievlaanderen/public-api/compare/v8.20.0...v8.21.0) (2026-12-10)
+
+
+### Features
+
+* add toggle extract downloads ([a2ade50](https://github.com/informatievlaanderen/public-api/commit/a2ade50564bf00c543b5b81e073e6224e40fcbe4))
+
 # [8.20.0](https://github.com/informatievlaanderen/public-api/compare/v8.19.3...v8.20.0) (2026-12-09)
 
 
