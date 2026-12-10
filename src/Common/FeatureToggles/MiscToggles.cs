@@ -35,4 +35,14 @@
             : base(dynamicFeatureToggleService)
         { }
     }
+
+    public sealed class ExtractDownloadsToggle : KeyedFeatureToggleBase, IKeyedFeatureToggle
+    {
+        public override string Key => "ExtractDownloads";
+        public override bool? DefaultEnabled => true;
+
+        public ExtractDownloadsToggle(IDynamicFeatureToggleService? dynamicFeatureToggleService)
+            : base(dynamicFeatureToggleService)
+        { }
+    }
 }

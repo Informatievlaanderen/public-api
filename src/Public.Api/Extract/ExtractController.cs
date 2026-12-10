@@ -10,6 +10,7 @@ namespace Public.Api.Extract
     using Be.Vlaanderen.Basisregisters.Api;
     using Be.Vlaanderen.Basisregisters.Api.Exceptions;
     using Be.Vlaanderen.Basisregisters.BasicApiProblem;
+    using Common.FeatureToggles;
     using Common.Infrastructure;
     using Common.Infrastructure.Controllers;
     using FluentValidation;
@@ -35,6 +36,7 @@ namespace Public.Api.Extract
     {
         private readonly ExtractDownloads _extractDownloads;
         private const int NoCaching = 0;
+        private const string ExtractDownloadsDisabledMessage = "Download het bestand via de API van de Downloadtoepassing: https://www.vlaanderen.be/digitaal-vlaanderen/onze-diensten-en-platformen/downloadtoepassing/download-api";
 
         public ExtractController(
             IHttpContextAccessor httpContextAccessor,
@@ -45,6 +47,7 @@ namespace Public.Api.Extract
             => _extractDownloads = extractDownloads;
 
         /// <summary>Download het meest recente extract.</summary>
+        /// <param name="extractDownloadsToggle"></param>
         /// <param name="cancellationToken"></param>
         /// <response code="302">Als de extract download gevonden is.</response>
         /// <response code="404">Als er geen extract download gevonden kan worden.</response>
@@ -57,11 +60,17 @@ namespace Public.Api.Extract
         [SwaggerResponseExample(StatusCodes.Status302Found, typeof(ExtractRedirectResponseExamples))]
         [SwaggerResponseExample(StatusCodes.Status404NotFound, typeof(ExtractNotFoundResponseExamples))]
         [SwaggerResponseExample(StatusCodes.Status500InternalServerError, typeof(InternalServerErrorResponseExamples))]
-        public async Task<IActionResult> DownloadLatestExtract(CancellationToken cancellationToken = default)
-            => await _extractDownloads.RedirectFullExtractToMostRecent(cancellationToken);
+        public async Task<IActionResult> DownloadLatestExtract(
+            [FromServices] ExtractDownloadsToggle extractDownloadsToggle,
+            CancellationToken cancellationToken = default)
+        {
+            EnsureEnabled(extractDownloadsToggle);
+            return await _extractDownloads.RedirectFullExtractToMostRecent(cancellationToken);
+        }
 
         /// <summary>Download het extract voor de gevraagde datum.</summary>
         /// <param name="extractDate">yyyy-MM-dd</param>
+        /// <param name="extractDownloadsToggle"></param>
         /// <param name="cancellationToken"></param>
         /// <response code="302">Als de extract download gevonden is.</response>
         /// <response code="400">Als de extract download datum niet het correcte formaat heeft.</response>
@@ -77,15 +86,23 @@ namespace Public.Api.Extract
         [SwaggerResponseExample(StatusCodes.Status400BadRequest, typeof(ExtractBadRequestResponseExamples))]
         [SwaggerResponseExample(StatusCodes.Status404NotFound, typeof(ExtractNotFoundResponseExamples))]
         [SwaggerResponseExample(StatusCodes.Status500InternalServerError, typeof(InternalServerErrorResponseExamples))]
-        public async Task<IActionResult> DownloadExtractForDate(string extractDate, CancellationToken cancellationToken = default)
-            => DateTime.TryParseExact(extractDate, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
+        public async Task<IActionResult> DownloadExtractForDate(
+            string extractDate,
+            [FromServices] ExtractDownloadsToggle extractDownloadsToggle,
+            CancellationToken cancellationToken = default)
+        {
+            EnsureEnabled(extractDownloadsToggle);
+
+            return DateTime.TryParseExact(extractDate, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
                 ? await _extractDownloads.RedirectFullExtractTo(date, cancellationToken)
                 : throw new ValidationException(new List<ValidationFailure>
                 {
                     new ValidationFailure("extractDate", "Ongeldige datum.")
                 });
+        }
 
         /// <summary>Download het meest recente straatnamen extract.</summary>
+        /// <param name="extractDownloadsToggle"></param>
         /// <param name="cancellationToken"></param>
         /// <response code="302">Als de straatnamen extract download gevonden is.</response>
         /// <response code="404">Als er geen extract download gevonden kan worden.</response>
@@ -98,10 +115,16 @@ namespace Public.Api.Extract
         [SwaggerResponseExample(StatusCodes.Status302Found, typeof(ExtractRedirectResponseExamples))]
         [SwaggerResponseExample(StatusCodes.Status404NotFound, typeof(ExtractNotFoundResponseExamples))]
         [SwaggerResponseExample(StatusCodes.Status500InternalServerError, typeof(InternalServerErrorResponseExamples))]
-        public async Task<IActionResult> DownloadLatestStreetNameExtract(CancellationToken cancellationToken = default)
-            => await _extractDownloads.RedirectStreetNameExtractToMostRecent(cancellationToken);
+        public async Task<IActionResult> DownloadLatestStreetNameExtract(
+            [FromServices] ExtractDownloadsToggle extractDownloadsToggle,
+            CancellationToken cancellationToken = default)
+        {
+            EnsureEnabled(extractDownloadsToggle);
+            return await _extractDownloads.RedirectStreetNameExtractToMostRecent(cancellationToken);
+        }
 
         /// <summary>Download het meest recente adressen extract.</summary>
+        /// <param name="extractDownloadsToggle"></param>
         /// <param name="cancellationToken"></param>
         /// <response code="302">Als de adressen extract download gevonden is.</response>
         /// <response code="404">Als er geen extract download gevonden kan worden.</response>
@@ -114,10 +137,16 @@ namespace Public.Api.Extract
         [SwaggerResponseExample(StatusCodes.Status302Found, typeof(ExtractRedirectResponseExamples))]
         [SwaggerResponseExample(StatusCodes.Status404NotFound, typeof(ExtractNotFoundResponseExamples))]
         [SwaggerResponseExample(StatusCodes.Status500InternalServerError, typeof(InternalServerErrorResponseExamples))]
-        public async Task<IActionResult> DownloadLatestAddressExtract(CancellationToken cancellationToken = default)
-            => await _extractDownloads.RedirectAddressExtractToMostRecent(cancellationToken);
+        public async Task<IActionResult> DownloadLatestAddressExtract(
+            [FromServices] ExtractDownloadsToggle extractDownloadsToggle,
+            CancellationToken cancellationToken = default)
+        {
+            EnsureEnabled(extractDownloadsToggle);
+            return await _extractDownloads.RedirectAddressExtractToMostRecent(cancellationToken);
+        }
 
         /// <summary>Download het meest recente adres koppelingen extract.</summary>
+        /// <param name="extractDownloadsToggle"></param>
         /// <param name="cancellationToken"></param>
         /// <response code="302">Als de adres koppelingen extract download gevonden is.</response>
         /// <response code="404">Als er geen extract download gevonden kan worden.</response>
@@ -130,8 +159,19 @@ namespace Public.Api.Extract
         [SwaggerResponseExample(StatusCodes.Status302Found, typeof(ExtractRedirectResponseExamples))]
         [SwaggerResponseExample(StatusCodes.Status404NotFound, typeof(ExtractNotFoundResponseExamples))]
         [SwaggerResponseExample(StatusCodes.Status500InternalServerError, typeof(InternalServerErrorResponseExamples))]
-        public async Task<IActionResult> DownloadLatestAddressLinksExtract(CancellationToken cancellationToken = default)
-            => await _extractDownloads.RedirectAddressLinksExtractToMostRecent(cancellationToken);
+        public async Task<IActionResult> DownloadLatestAddressLinksExtract(
+            [FromServices] ExtractDownloadsToggle extractDownloadsToggle,
+            CancellationToken cancellationToken = default)
+        {
+            EnsureEnabled(extractDownloadsToggle);
+            return await _extractDownloads.RedirectAddressLinksExtractToMostRecent(cancellationToken);
+        }
+
+        private static void EnsureEnabled(ExtractDownloadsToggle extractDownloadsToggle)
+        {
+            if (!extractDownloadsToggle.FeatureEnabled)
+                throw new ApiException(ExtractDownloadsDisabledMessage, StatusCodes.Status404NotFound);
+        }
     }
 
     public class ExtractRedirectResponseExamples : IExamplesProvider<object>

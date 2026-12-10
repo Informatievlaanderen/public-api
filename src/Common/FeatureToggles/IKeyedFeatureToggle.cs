@@ -9,6 +9,11 @@ namespace Common.FeatureToggles
     public interface IKeyedFeatureToggle : IFeatureToggle
     {
         string Key { get; }
+
+        /// <summary>
+        /// Value stored when the toggle is first created. Null falls back to the global default (FeatureToggleDefaultEnabled).
+        /// </summary>
+        bool? DefaultEnabled { get; }
     }
 
     public static class KeyedFeatureToggleExtensions
@@ -47,6 +52,7 @@ namespace Common.FeatureToggles
     public abstract class KeyedFeatureToggleBase : IKeyedFeatureToggle
     {
         public abstract string Key { get; }
+        public virtual bool? DefaultEnabled => null;
         public bool FeatureEnabled { get; }
 
         protected KeyedFeatureToggleBase(IDynamicFeatureToggleService? dynamicFeatureToggleService)
