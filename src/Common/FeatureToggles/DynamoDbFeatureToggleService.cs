@@ -58,9 +58,12 @@
 
         public async Task Migrate(IEnumerable<IKeyedFeatureToggle> keyedFeatureToggles)
         {
-            foreach (var featureToggle in keyedFeatureToggles.Select(x => x.Key))
+            foreach (var keyedFeatureToggle in keyedFeatureToggles)
             {
-                if (_featureToggles.TryAdd(featureToggle, _defaultEnabled))
+                var featureToggle = keyedFeatureToggle.Key;
+                var defaultEnabled = keyedFeatureToggle.DefaultEnabled ?? _defaultEnabled;
+
+                if (_featureToggles.TryAdd(featureToggle, defaultEnabled))
                 {
                     try
                     {
@@ -71,7 +74,7 @@
                             ConditionExpression = "attribute_not_exists(FeatureName)"
                         };
                         item.Item.Add("FeatureName", new AttributeValue(featureToggle));
-                        item.Item.Add("Enabled", new AttributeValue { BOOL = _defaultEnabled });
+                        item.Item.Add("Enabled", new AttributeValue { BOOL = defaultEnabled });
                         await _amazonDynamoDb.PutItemAsync(item);
                     }
                     catch (ConditionalCheckFailedException)
