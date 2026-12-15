@@ -359,9 +359,9 @@
       },
       "Be.Vlaanderen.Basisregisters.MunicipalityRegistry.Api.Oslo": {
         "type": "Direct",
-        "requested": "[7.3.6, )",
-        "resolved": "7.3.6",
-        "contentHash": "o7yl1J0hU10r0IFy6Uy+xR2ffS8bdvhIInEottn+fEMBtScWouzOTgOSinhpF4f6GJ3R4I98ehEAGDmfssjHAg==",
+        "requested": "[7.4.0, )",
+        "resolved": "7.4.0",
+        "contentHash": "TL2Dh4eaDV03sNfHhf7JSSpmVJthNWBd+1sm3bLqKJ+taD4cYoo87e5Gpe+f5MNPIUfprS1bTUjxBaO9YT7QKw==",
         "dependencies": {
           "AspNetCore.HealthChecks.SqlServer": "9.0.0",
           "Autofac": "9.2.0",
@@ -513,9 +513,9 @@
       },
       "Be.Vlaanderen.Basisregisters.StreetNameRegistry.Api.BackOffice.Abstractions": {
         "type": "Direct",
-        "requested": "[6.2.1, )",
-        "resolved": "6.2.1",
-        "contentHash": "TJHaxmZ8CgvY1oMrTHxMoOSuarsJWYwNLouqMJWz7Q/jb+pmBRoDxJfzNDiMAP/g5JEmhACPFgT+qoxSRqkUwA==",
+        "requested": "[6.3.2, )",
+        "resolved": "6.3.2",
+        "contentHash": "RU5UWex8NSbac19dtHXRpgS/55rlmGqtVsX7hLe7zY8uWwKaDuRvKv7QBfW8kIUgydGuhtT2fZPyJd8k6KqGmQ==",
         "dependencies": {
           "Autofac": "9.1.0",
           "Be.Vlaanderen.Basisregisters.AggregateSource.SqlStreamStore": "11.0.0",
@@ -550,9 +550,9 @@
       },
       "Be.Vlaanderen.Basisregisters.StreetNameRegistry.Api.Oslo": {
         "type": "Direct",
-        "requested": "[6.2.1, )",
-        "resolved": "6.2.1",
-        "contentHash": "fMqZJtpJa5Z9dLZOJzZ9KtvCCSjrhSiopa7Nprti81t98HDDf1IKl1P2DOJkDLgk3zONElVPNlvKVVgjpfXphw==",
+        "requested": "[6.3.2, )",
+        "resolved": "6.3.2",
+        "contentHash": "pJOzQKN2iStmUkWegrc9kTFEYXHHMHL5KEm0AtkJ5KshJ8mtNhw9OUKp8qHosBHClmgq0hctI6O6GpPY+1cAgg==",
         "dependencies": {
           "AspNetCore.HealthChecks.SqlServer": "9.0.0",
           "Autofac": "9.1.0",

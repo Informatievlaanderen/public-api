@@ -36,9 +36,6 @@ namespace Public.Api.Municipality.V3
         /// Filter op de status van de gemeente (exact) (optioneel). \
         /// `"inGebruik"` `"gehistoreerd"` `"voorgesteld"`
         /// </param>
-        /// <param name="gewest">Filter op het gewest van de gemeente (exact) (optioneel). \
-        /// `"vlaams"`
-        /// </param>
         /// <param name="httpContextAccessor"></param>
         /// <param name="osloV3MunicipalityToggle"></param>
         /// <param name="responseOptions"></param>
@@ -72,7 +69,6 @@ namespace Public.Api.Municipality.V3
             [FromQuery] string sort,
             [FromQuery] string gemeentenaam,
             [FromQuery] string status,
-            [FromQuery] string gewest,
             [FromServices] IHttpContextAccessor httpContextAccessor,
             [FromServices] OsloV3MunicipalityToggle osloV3MunicipalityToggle,
             [FromServices] IOptions<MunicipalityOptionsV3> responseOptions,
@@ -85,16 +81,13 @@ namespace Public.Api.Municipality.V3
             var contentFormat = DetermineFormat(httpContextAccessor.HttpContext!);
             const Taal taal = Taal.Nl;
 
-            var isFlemishRegion = GetIsFlemishRegionQueryParameter(gewest);
-
             RestRequest BackendRequest() => CreateBackendListRequest(
                 offset,
                 limit,
                 taal,
                 gemeentenaam,
                 sort,
-                status,
-                isFlemishRegion);
+                status);
 
             var value = await GetFromBackendAsync(
                     contentFormat.ContentType,
@@ -104,32 +97,17 @@ namespace Public.Api.Municipality.V3
 
             return BackendListResponseResult.Create(value, Request.Query, responseOptions.Value.VolgendeUrl);
         }
-
-        private bool GetIsFlemishRegionQueryParameter(string? gewest)
-        {
-            var isFlemishRegion = false;
-            var isFlemishRegionParameterName = "isFlemishRegion";
-            if (Request.Query.ContainsKey(isFlemishRegionParameterName))
-            {
-                bool.TryParse(Request.Query[isFlemishRegionParameterName].First(), out isFlemishRegion);
-            }
-
-            return isFlemishRegion || (gewest?.Equals("vlaams", StringComparison.OrdinalIgnoreCase) ?? false);
-        }
-
         private static RestRequest CreateBackendListRequest(int? offset,
             int? limit,
             Taal language,
             string municipalityName,
             string sort,
-            string status,
-            bool isFlemishRegion)
+            string status)
         {
             var filter = new MunicipalityListFilter
             {
                 MunicipalityName = municipalityName,
-                Status = status,
-                IsFlemishRegion = isFlemishRegion
+                Status = status
             };
 
             // niscode, naam, naam-nl, naam-fr, naam-de, naam-en

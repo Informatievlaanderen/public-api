@@ -36,9 +36,6 @@ namespace Public.Api.StreetName.V3
         /// Filter op de status van de straatnaam (exact) (optioneel). \
         /// `"voorgesteld"` `"inGebruik"` `"gehistoreerd"` `"afgekeurd"`
         /// </param>
-        /// <param name="gewest">Filter op het gewest van de straatnaam (exact) (optioneel). \
-        /// `"vlaams"`
-        /// </param>
         /// <param name="httpContextAccessor"></param>
         /// <param name="osloV3StreetNameToggle"></param>
         /// <param name="responseOptions"></param>
@@ -74,7 +71,6 @@ namespace Public.Api.StreetName.V3
             [FromQuery] string gemeentenaam,
             [FromQuery] string niscode,
             [FromQuery] string status,
-            [FromQuery] string gewest,
             [FromServices] IHttpContextAccessor httpContextAccessor,
             [FromServices] OsloV3StreetNameToggle osloV3StreetNameToggle,
             [FromServices] IOptions<StreetNameOptionsV3> responseOptions,
@@ -95,8 +91,7 @@ namespace Public.Api.StreetName.V3
                 straatnaam,
                 gemeentenaam,
                 niscode,
-                status,
-                gewest);
+                status);
 
             var value = await GetFromBackendAsync(
                 contentFormat.ContentType,
@@ -115,16 +110,14 @@ namespace Public.Api.StreetName.V3
             string streetNameName,
             string municipalityName,
             string nisCode,
-            string status,
-            string? gewest)
+            string status)
         {
             var filter = new StreetNameFilter
             {
                 StreetNameName = streetNameName,
                 MunicipalityName = municipalityName,
                 NisCode = nisCode,
-                Status = status,
-                IsInFlemishRegion = gewest?.Equals("vlaams", StringComparison.OrdinalIgnoreCase)
+                Status = status
             };
 
             // id, naam-nl, naam-fr, naam-de, naam-en
