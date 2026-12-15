@@ -1,3 +1,10 @@
+## [8.21.1](https://github.com/informatievlaanderen/public-api/compare/v8.21.0...v8.21.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **oslo:** update packages + remove gewest filter in v3 ([be31a4e](https://github.com/informatievlaanderen/public-api/commit/be31a4e2233f1eff4b5a64d51836e7fd73f63daa))
+
 # [8.21.0](https://github.com/informatievlaanderen/public-api/compare/v8.20.0...v8.21.0) (2026-12-10)
 
 
