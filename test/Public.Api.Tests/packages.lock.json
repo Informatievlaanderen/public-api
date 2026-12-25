@@ -405,8 +405,8 @@
       },
       "Datadog.Trace": {
         "type": "Transitive",
-        "resolved": "3.49.0",
-        "contentHash": "YTpJQcU+psHou1bx4sB/1DjujE69ok80PwS8JrYHbt+TWuFk+Khdzq2UdxJe5mc5KoU1ooRGNDoxYlg/SfASXA=="
+        "resolved": "3.61.1",
+        "contentHash": "dC65tMqwckjGrmPyV9e9JJrwnlQ43mFJ0PazHOAKkXY/37OFoWZESxDkLqMkXEleaJQ0newQ+BZ4p+8cLKSMKA=="
       },
       "Destructurama.JsonNet": {
         "type": "Transitive",
@@ -1697,7 +1697,7 @@
           "Be.Vlaanderen.Basisregisters.TicketingService.Abstractions": "[4.0.0, )",
           "CloudNative.CloudEvents.NewtonsoftJson": "[2.8.0, )",
           "Common": "[1.0.0, )",
-          "Datadog.Trace.Bundle": "[3.49.0, )"
+          "Datadog.Trace.Bundle": "[3.61.1, )"
         }
       },
       "Autofac.Extensions.DependencyInjection": {
@@ -2321,11 +2321,11 @@
       },
       "Datadog.Trace.Bundle": {
         "type": "CentralTransitive",
-        "requested": "[3.49.0, )",
-        "resolved": "3.49.0",
-        "contentHash": "HKn7L+zsDP3UXNerVynAUdqg9GgAP4+qOKlehStHljcFN2akIQvciIr3XF/eOLcjw0D6s3gIsOF9LI7hcDjB9A==",
+        "requested": "[3.61.1, )",
+        "resolved": "3.61.1",
+        "contentHash": "MqZApRpMg2K0Og8iTLV9ifgFoRJAKOEj2S5AnlDurEcwAdjku4my6DqGg8aibKsvwxGVrdMjcmPyyv1qMfwnfg==",
         "dependencies": {
-          "Datadog.Trace": "3.49.0"
+          "Datadog.Trace": "3.61.1"
         }
       },
       "FeatureToggle.Common": {
